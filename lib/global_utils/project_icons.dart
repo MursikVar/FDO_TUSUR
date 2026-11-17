@@ -1,0 +1,37 @@
+class ProjectIcons{
+  static String get arrowDown => 'assets/icons/arrow_down.svg';
+  static String get arrowUp => 'assets/icons/arrow_up.svg';
+  static String get arrowLeft => 'assets/icons/arrow_left.svg';
+  static String get card => 'assets/icons/card.svg';
+  static String get close => 'assets/icons/close.svg';
+  static String get consultant => 'assets/icons/consultant.svg';
+  static String get document => 'assets/icons/document.svg';
+  static String get email => 'assets/icons/email.svg';
+  static String get event => 'assets/icons/event.svg';
+  static String get hat => 'assets/icons/hat.svg';
+  static String get hatAvatar => 'assets/icons/hat_avatar.svg';
+  static String get home => 'assets/icons/home.svg';
+  static String get link => 'assets/icons/link.svg';
+  static String get noInternet => 'assets/icons/no_internet.svg';
+  static String get notifications => 'assets/icons/notifications.svg';
+  static String get payment => 'assets/icons/payment.svg';
+  static String get phone => 'assets/icons/phone.svg';
+  static String get qr => 'assets/icons/qr.svg';
+  static String get question => 'assets/icons/question.svg';
+  static String get setting => 'assets/icons/setting.svg';
+  static String get student => 'assets/icons/student.svg';
+  static String get studyPlan => 'assets/icons/study_plan.svg';
+  static String get success => 'assets/icons/success.svg';
+  static String get eye => 'assets/icons/eye.svg';
+  static String get eyeClose => 'assets/icons/eye_close.svg';
+  static String get avatar => 'assets/images/avatar.png';
+  static String get check => 'assets/icons/check.svg';
+  static String get touch => 'assets/icons/touch.svg';
+  static String get duty => 'assets/icons/duty.svg';
+  static String get skype => 'assets/icons/skype.svg';
+  static String get viber => 'assets/icons/viber.svg';
+  static String get whatsApp => 'assets/icons/whatsapp.svg';
+  static String get telegram => 'assets/icons/telegram.svg';
+  static String get printer => 'assets/icons/printer.svg';
+  static String get numeric => 'assets/icons/numeric.svg';
+}

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "201868606714",
+    "project_id": "tusurfdo-f399f",
+    "storage_bucket": "tusurfdo-f399f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:201868606714:android:664b1d9e8652fcee499d43",
+        "android_client_info": {
+          "package_name": "com.tusur.fdo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "201868606714-uj65o2mem5rbhi5eq6rodqj3j0r5kej5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtdMLBTey2z_o_4CffmybUj3eXtXM59I8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "201868606714-uj65o2mem5rbhi5eq6rodqj3j0r5kej5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "201868606714-7hrb86dbvsbhhg8u1pf989ps40r7i4vc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.tusur.fdo",
+                "app_store_id": "1600005735"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
