@@ -35,7 +35,7 @@ dependencies:
   path: ^1.9.1
   pull_to_refresh: ^2.0.0 #5 лет не обновлялся
   firebase_core: ^5.1.0
-  firebase_messaging: 17.0.1
+  firebase_messaging: 17.1.0
   permission_handler: ^13.0.2
   dio: 5.11.1
 #  sentry_flutter: ^6.1.2
