@@ -29,7 +29,5 @@ class ProjectColors {
   static const Color greenPay = Color.fromRGBO(226, 255, 216, 1);
   static const Color iconHelp = Color.fromRGBO(136, 134, 128, 1);
   static const Color redPay = Color.fromRGBO(255, 220, 220, 1);
-  static const Color openColor = Color.fromRGBO(66, 170, 255,1);
-
-
+  static const Color openColor = Color.fromRGBO(66, 170, 255, 1);
 }

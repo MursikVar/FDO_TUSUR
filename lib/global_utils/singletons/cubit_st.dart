@@ -8,7 +8,6 @@ import 'package:tusur_fdo/screens/paymnet_screen/cubit/payment_screen_cubit.dart
 class CubitST {
   CubitST._();
 
-
   static CubitST instance = CubitST._();
 
   static EventScreenCubit? _eventScreenCubit;
@@ -23,45 +22,43 @@ class CubitST {
 
   static NavBarCubit? _navBarCubit;
 
-
-  BottomSheetWidgetCubit get bottomSheetWidgetCubit{
+  BottomSheetWidgetCubit get bottomSheetWidgetCubit {
     _bottomSheetWidgetCubit ??= BottomSheetWidgetCubit();
     return _bottomSheetWidgetCubit!;
   }
 
-  EventScreenCubit get event{
+  EventScreenCubit get event {
     _eventScreenCubit ??= EventScreenCubit();
     return _eventScreenCubit!;
   }
 
-  EducationScreenCubit get education{
+  EducationScreenCubit get education {
     _educationScreenCubit ??= EducationScreenCubit();
     return _educationScreenCubit!;
   }
 
-  DashboardScreenCubit get dashBoard{
+  DashboardScreenCubit get dashBoard {
     _dashboardScreenCubit ??= DashboardScreenCubit();
     return _dashboardScreenCubit!;
   }
 
-  PaymentScreenCubit get payment{
+  PaymentScreenCubit get payment {
     _paymentScreenCubit ??= PaymentScreenCubit();
     return _paymentScreenCubit!;
   }
 
-  NavBarCubit get navBarCubit{
+  NavBarCubit get navBarCubit {
     _navBarCubit ??= NavBarCubit();
     return _navBarCubit!;
   }
+
   ///Метод по отчистке кубитов
-  void clearCubits(){
+  void clearCubits() {
     _paymentScreenCubit = null;
     _navBarCubit = null;
     _bottomSheetWidgetCubit = null;
     _eventScreenCubit = null;
     _educationScreenCubit = null;
     _dashboardScreenCubit = null;
-
   }
-
 }
