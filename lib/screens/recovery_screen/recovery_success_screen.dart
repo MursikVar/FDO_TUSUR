@@ -63,10 +63,10 @@ class _RecoverySuccessScreenState extends State<RecoverySuccessScreen> {
               onPressed: (){
                 Get.back();
                 Get.back();
-                // Get.offAll(
-                //       () => const AuthScreen(),
-                //   transition: tr.Transition.cupertino,
-                // );
+                Get.offAll(
+                      () => const AuthScreen(),
+                  transition: tr.Transition.cupertino,
+                );
               },
             ),
           ],
