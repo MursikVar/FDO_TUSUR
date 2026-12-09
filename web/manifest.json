@@ -1,6 +1,6 @@
 {
-    "name": "tusur_fdo",
-    "short_name": "tusur_fdo",
+    "name": "fdo",
+    "short_name": "fdo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
