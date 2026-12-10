@@ -36,36 +36,63 @@ ScrollController globalScroll = ScrollController();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  await GetStorage.init();
+  
+  try {
+    // Инициализация Firebase
+    await Firebase.initializeApp();
+    await GetStorage.init();
 
-  List<dynamic> disciplineHistory =
-      GetStorage().read('disciplineHistory') ?? [];
-  List<dynamic> disciptineIndexes =
-      GetStorage().read(ProjectConsts.HISTORY_INDEXES) ?? [];
+    List<dynamic> disciplineHistory =
+        GetStorage().read('disciplineHistory') ?? [];
+    List<dynamic> disciptineIndexes =
+        GetStorage().read(ProjectConsts.HISTORY_INDEXES) ?? [];
 
-  GetStorage().write(ProjectConsts.REVERSE_ANIMATION, true);
+    GetStorage().write(ProjectConsts.REVERSE_ANIMATION, true);
 
-  DisciplineHistoryST.instance.setHistory(disciplineHistory.cast<String>());
-  DisciplineHistoryST.instance.setHistoryIndexes(disciptineIndexes.cast<int>());
+    DisciplineHistoryST.instance.setHistory(disciplineHistory.cast<String>());
+    DisciplineHistoryST.instance.setHistoryIndexes(disciptineIndexes.cast<int>());
 
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-  ));
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+    ));
 
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitDown,
-    DeviceOrientation.portraitUp,
-  ]);
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitDown,
+      DeviceOrientation.portraitUp,
+    ]);
 
-  await Api.init(
-    urls: ["https://mobile.study.tusur.ru"],
-    globalTestMode: true,
-  );
+    // Инициализация API
+    await Api.init(
+      urls: ["https://mobile.study.tusur.ru"],
+      globalTestMode: true,
+    );
 
-  // Api.loadTokenFromMemory(); // <-- Удалено, так как метода больше нет в eticon_api 2.x
-
-  runApp(const MyAppProvider());
+    // Запуск приложения
+    runApp(const MyAppProvider());
+    
+  } catch (e, stackTrace) {
+    // Если произошла ошибка, мы её увидим на экране телефона!
+    log("КРИТИЧЕСКАЯ ОШИБКА ЗАПУСКА: $e", error: e, stackTrace: stackTrace);
+    
+    runApp(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          backgroundColor: Colors.white,
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Text(
+                "Произошла ошибка при запуске:\n\n$e",
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.red, fontSize: 16),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class MyAppProvider extends StatelessWidget {
@@ -102,7 +129,6 @@ class _MyAppState extends State<MyApp> {
     log("Зашло в главный экран");
     return ScreenUtilInit(
       designSize: const Size(375, 812),
-      // 1. Новый коллбэк ScreenUtilInit
       builder: (context, child) => Theme(
         data: ThemeData(
           splashColor: Colors.transparent,
@@ -122,7 +148,6 @@ class _MyAppState extends State<MyApp> {
           title: 'ТУСУР ФДО',
           builder: (context, child) {
             return MediaQuery(
-              // 2. textScaleFactor заменен на textScaler
               data: MediaQuery.of(context)
                   .copyWith(textScaler: const TextScaler.linear(1.0)),
               child: child!,
@@ -223,14 +248,13 @@ class _MainScreenState extends State<MainScreen> {
       DashboardScreenPrivoder(),
       EventScreen(initialIndex: 0),
       EducationScreen(initialIndex: initialIndex),
-      PaymentScreen(),
+      const PaymentScreen(),
     ];
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    // 3. WillPopScope заменен на PopScope
     return PopScope(
       canPop: _selectedIndex == 0,
       onPopInvokedWithResult: (didPop, result) async {
@@ -292,7 +316,7 @@ class _MainScreenState extends State<MainScreen> {
               } else if (state.tabBarIndex == -1) {
                 log("Зашло в тоб бар -1");
                 GetStorage().write(ProjectConsts.EDUCATION_LISTNER, -1);
-                return EducationScreen(initialIndex: -1);
+                return const EducationScreen(initialIndex: -1);
               } else {
                 return screens[state.current];
               }
@@ -348,18 +372,22 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  bool _isFirebaseInitialized =
-      false; // <--- Добавьте это поле в класс _MainScreenState
+  bool _isFirebaseInitialized = false;
 
   Future<void> initFire() async {
-    if (_isFirebaseInitialized) return; // <--- Защита от двойного вызова
+    if (_isFirebaseInitialized) return;
     _isFirebaseInitialized = true;
 
     FirebaseMessaging messaging = FirebaseMessaging.instance;
 
-    // Возвращаем простой метод получения токена
-    String? token = await messaging.getToken();
-    log(token ?? 'Нет токена', name: "FCM_TOKEN");
+    try {
+      // Добавляем таймаут, чтобы iOS не зависал, если APNs еще не готов
+      String? token = await messaging.getToken().timeout(const Duration(seconds: 5));
+      log(token ?? 'Нет токена', name: "FCM_TOKEN");
+    } catch (e) {
+      log('Ошибка получения FCM токена на iOS: $e', name: "FCM_ERROR");
+      // Приложение продолжает работать даже без токена
+    }
 
     await FirebaseMessaging.instance
         .setForegroundNotificationPresentationOptions(
